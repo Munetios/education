@@ -18,7 +18,14 @@ function webFilterRules(config, gateway) {
         condition: {regexFilter: '^https?://.*' + escape(value) + '.*$', resourceTypes: ['main_frame', 'sub_frame']}});
     }
   }
-  for (const entry of config.allowList) rules.push({id: id++, priority: 2000, action: {type: 'allow'}, condition: condition(entry)});
+  // Allowlisted sites take priority over blocked domains, categories, and URL text terms.
+  // This also covers a blocked term in an allowlisted URL's path, query, or fragment.
+  for (const entry of config.allowList) {
+    rules.push({id: id++, priority: 6000, action: {type: 'allow'}, condition: {
+      ...condition(entry),
+      resourceTypes: ['main_frame', 'sub_frame', 'xmlhttprequest', 'script', 'stylesheet', 'image', 'font', 'media', 'other', 'ping', 'object'],
+    }});
+  }
   rules.push({id: id++, priority: 4000, action: {type: 'allow'}, condition: {
     regexFilter: '^https://education\\.munetios\\.com/block(\\.html)?([?#]|$)', resourceTypes: ['main_frame', 'sub_frame'],
   }});
