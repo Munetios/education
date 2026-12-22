@@ -155,6 +155,29 @@
         font-size: clamp(1rem, 2vw, 1.15rem);
         line-height: 1.65;
       }
+      .legacy-migration-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 20px;
+        margin: 0 auto 28px;
+        padding: 18px 22px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--panel);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        line-height: 1.55;
+      }
+      .legacy-migration-banner p { margin: 0; flex: 1 1 320px; }
+      .legacy-migration-banner a {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 650;
+      }
+      .legacy-migration-banner a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
       .generator {
         padding: clamp(20px, 4vw, 38px);
         border: 1px solid var(--line);
@@ -551,6 +574,10 @@
     </header>
 
     <main>
+      <aside class="legacy-migration-banner liquid-glass" role="note" aria-label="Extension generator retirement notice">
+        <p><strong>Extension generator retirement:</strong> Starting July 17, 2027, the Munetios WebFilter extension generator will no longer be available. Make sure to migrate all policies to the modern version of Munetios WebFilter before this date.</p>
+        <a href="https://webfilter.munetios.com/">Go to modern Munetios WebFilter</a>
+      </aside>
       <section class="hero">
         <div class="eyebrow" data-i18n="eyebrow">
           Privacy-first browser protection
